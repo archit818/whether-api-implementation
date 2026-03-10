@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPulse | Weather & Crop Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="plus">Agri</span>Pulse <small style="font-size: 0.5em; opacity: 0.6;">AI Edition</small>
+            </div>
+            <div class="search-box">
+                <input type="text" id="lat" placeholder="Latitude (e.g., 18.75)">
+                <input type="text" id="lon" placeholder="Longitude (e.g., 73.40)">
+                <button id="fetch-btn">Analytics</button>
+            </div>
+        </header>
+
+        <main id="dashboard" class="hidden">
+            <div class="action-bar animate-in">
+                <button id="download-btn" class="secondary-btn">Download Hourly Stats (CSV)</button>
+            </div>
+            <section class="overview-grid">
+                <div class="card glass animate-in">
+                    <h3>Average Temperature</h3>
+                    <div id="avg-temp" class="stat">--°C</div>
+                    <p>Past 20 Days</p>
+                </div>
+                <div class="card glass animate-in" style="animation-delay: 0.1s;">
+                    <h3>Total Rainfall</h3>
+                    <div id="total-rain" class="stat">-- mm</div>
+                    <p>Accumulated</p>
+                </div>
+                <div class="card glass animate-in" style="animation-delay: 0.2s;">
+                    <h3>Humidity Avg</h3>
+                    <div id="avg-humidity" class="stat">--%</div>
+                    <p>Atmospheric State</p>
+                </div>
+                <div class="card glass animate-in" style="animation-delay: 0.3s;">
+                    <h3>UV Exposure</h3>
+                    <div id="avg-uv" class="stat">--</div>
+                    <p>Index Mean</p>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container glass animate-in" style="animation-delay: 0.4s;">
+                    <h3>Weather Trends (Last 20 Days)</h3>
+                    <canvas id="weatherChart"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <div id="empty-state" class="empty-state">
+            <div class="icon">🌍</div>
+            <h2>Enter coordinates to begin</h2>
+            <p>Get historical weather insights and crop recommendations for any location.</p>
+        </div>
+
+        <div id="loader" class="loader-overlay hidden">
+            <div class="spinner"></div>
+            <p>Processing coordinates...</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
